@@ -17,7 +17,7 @@ working; the ads just never arrive.
 - **Sites:** how many ads each site tried to load, and which ad servers it used.
 - **Leaderboard:** the most wanted ad servers and the worst offending sites (today, 7 days, all time).
 - **Live log:** every lookup as it happens. If something broke, pick the line and press **Allow**.
-- **Strictness levels:** Light, Normal, **Pro (recommended)**, Pro++, Ultimate, plus an optional malware/phishing list.
+- **Pick yer crew:** five levels from gentle to fierce: Cabin Boy, Deckhand, **First Mate (captain's pick)**, Quartermaster, Dread Captain. Add **Scam Guard** to also block malware, phishing and scam sites.
 - **Encrypted lookups:** everything that is not an ad goes out over DNS-over-HTTPS (Cloudflare, AdGuard unfiltered or Google).
 - Starts with Windows quietly in the tray. Single 320 KB exe, no installer, nothing else to install.
 
@@ -48,7 +48,7 @@ in the background are grouped as *Background apps*. Treat it as a good estimate.
 ## If something goes wrong
 
 - **A site or app broke:** open *Live log*, tick *Only stopped ads*, select the domain and press **Allow**.
-  Or pick a gentler level in *Settings*.
+  Or pick a gentler crew in *Settings*.
 - **No internet after a crash:** start Plank again, or run `Plank.exe --restore` as admin,
   which puts every adapter's DNS back the way it was.
 - **"Port 53 is busy":** another DNS tool (another ad blocker, Acrylic, some VPNs) is already using it.

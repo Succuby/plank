@@ -56,13 +56,13 @@ namespace Plank
     public static class Lists
     {
         public static readonly string[] Ids = { "light", "multi", "pro", "pro.plus", "ultimate" };
-        public static readonly string[] Names = { "Light", "Normal", "Pro", "Pro++", "Ultimate" };
+        public static readonly string[] Names = { "Cabin Boy", "Deckhand", "First Mate", "Quartermaster", "Dread Captain" };
         public static readonly string[] Info = {
-            "Basic ads and trackers. Nothing ever breaks.",
-            "All-round cleaning. Sites keep working.",
-            "Recommended. Ads, trackers, telemetry, scams. Breaks almost nothing.",
-            "Stricter. Now and then a site needs an Allow.",
-            "Strictest. Expect to allow a few things." };
+            "Tosses the worst ads overboard. Never rocks the boat.",
+            "Swabs the deck of ads and trackers. Every site stays afloat.",
+            "Sinks ads, trackers, snoopers and scams. Hardly a site springs a leak.",
+            "Runs a tight ship. Now and then a site needs a pardon (Allow).",
+            "No mercy, no quarter. Expect to pardon a few things." };
         public static string Name(string id) { int i = Array.IndexOf(Ids, id); return i < 0 ? id : Names[i]; }
     }
 
@@ -137,7 +137,7 @@ namespace Plank
                 bool stale = !File.Exists(file) || (DateTime.Now - File.GetLastWriteTime(file)).TotalHours > 24;
                 if (force || stale)
                 {
-                    Status = "Downloading the " + (id == "tif.medium" ? "threat" : Lists.Name(id)) + " list…";
+                    Status = "Downloading the " + (id == "tif.medium" ? "Scam Guard" : Lists.Name(id)) + " list…";
                     string text = null;
                     for (int m = 0; m < 2 && text == null; m++)
                     {

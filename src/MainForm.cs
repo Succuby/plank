@@ -19,8 +19,8 @@ using Microsoft.Win32;
 [assembly: AssemblyProduct("Plank")]
 [assembly: AssemblyDescription("Whole-PC ad blocker for Windows (HaGeZi DNS blocklists)")]
 [assembly: AssemblyCopyright("MIT License")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
 
 namespace Plank
 {
@@ -320,7 +320,7 @@ namespace Plank
             float c = Theme.D(16), cx = Theme.D(14), cy = Theme.D(14);
             using (var p = new Pen(Picked ? Theme.Cyan : Theme.Muted, 2)) g.DrawEllipse(p, cx, cy, c, c);
             if (Picked) using (var b = new SolidBrush(Theme.Cyan)) g.FillEllipse(b, cx + 4, cy + 4, c - 8, c - 8);
-            using (var f = Theme.Semi(10.5f)) using (var b = new SolidBrush(Theme.Text)) g.DrawString(Title + (Star ? "  ★ recommended" : ""), f, b, cx + c + Theme.D(10), Theme.D(10));
+            using (var f = Theme.Semi(10.5f)) using (var b = new SolidBrush(Theme.Text)) g.DrawString(Title + (Star ? "  ★ captain's pick" : ""), f, b, cx + c + Theme.D(10), Theme.D(10));
             using (var f = Theme.F(8.8f)) using (var b = new SolidBrush(Theme.Muted)) g.DrawString(Info, f, b, new RectangleF(cx + c + Theme.D(10), Theme.D(32), Width - c - Theme.D(44), Height - Theme.D(34)));
         }
     }
@@ -369,7 +369,7 @@ namespace Plank
             netTimer.Tick += (s, e) => { netTimer.Stop(); if (applied) Task.Run(() => SystemDns.Apply(srv.Ipv6Up)); };
             NetworkChange.NetworkAddressChanged += (s, e) => { try { BeginInvoke((Action)(() => { netTimer.Stop(); netTimer.Start(); })); } catch { } };
             SystemEvents.SessionEnding += (s, e) => { srv.Stats.Save(); if (applied) SystemDns.Restore(); };
-            if (ShotDir != null) { var shot = new System.Windows.Forms.Timer { Interval = 70000 }; shot.Tick += (s, e) => { shot.Stop(); SaveShots(); }; shot.Start(); }
+            if (ShotDir != null) { var shot = new System.Windows.Forms.Timer { Interval = 4000 }; shot.Tick += (s, e) => { shot.Stop(); SaveShots(); }; shot.Start(); }
         }
 
         public static string ShotDir;
@@ -599,8 +599,8 @@ namespace Plank
         {
             var sc = new Panel { Dock = DockStyle.Fill, AutoScroll = true, BackColor = Theme.Bg };
             int y = 0, x = 0, w = Theme.D(620);
-            var h1 = L("How strict?", 12f, Theme.Text, true); h1.Location = new Point(x, y); sc.Controls.Add(h1); y += Theme.D(30);
-            var h1s = L("Lists by HaGeZi, updated every day. Pro stops the ads and keeps sites working.", 9f, Theme.Muted); h1s.Location = new Point(x, y); sc.Controls.Add(h1s); y += Theme.D(26);
+            var h1 = L("How fierce be yer guard?", 12f, Theme.Text, true); h1.Location = new Point(x, y); sc.Controls.Add(h1); y += Theme.D(30);
+            var h1s = L("Pick yer crew. The First Mate sinks the ads and keeps every site sailing.", 9f, Theme.Muted); h1s.Location = new Point(x, y); sc.Controls.Add(h1s); y += Theme.D(26);
             listChoices = new Choice[Lists.Ids.Length];
             for (int i = 0; i < Lists.Ids.Length; i++)
             {
@@ -609,7 +609,7 @@ namespace Plank
                 c.Click += (s, e) => PickList(ii);
                 listChoices[i] = c; sc.Controls.Add(c); y += Theme.D(64);
             }
-            threats = new CheckBox { Text = "Also stop malware, phishing and scam sites (adds the HaGeZi threat list)", Checked = st.Threats, ForeColor = Theme.Text, AutoSize = true, Location = new Point(x, y + Theme.D(4)) };
+            threats = new CheckBox { Text = "Scam Guard: also fire on malware, phishing and scam ships", Checked = st.Threats, ForeColor = Theme.Text, AutoSize = true, Location = new Point(x, y + Theme.D(4)) };
             threats.CheckedChanged += (s, e) => { st.Threats = threats.Checked; SaveSettings(); ReloadList(false); };
             sc.Controls.Add(threats); y += Theme.D(36);
             updLbl = L("", 9f, Theme.Muted); updLbl.Location = new Point(x, y + Theme.D(6)); sc.Controls.Add(updLbl);
@@ -648,7 +648,7 @@ namespace Plank
             var quit = Btn("Put Windows DNS back and quit"); quit.Location = new Point(x + Theme.D(170), y); quit.Click += (s, e) => Quit();
             var folder = Btn("Open data folder"); folder.Location = new Point(x + Theme.D(430), y); folder.Click += (s, e) => Process.Start("explorer.exe", Paths.Dir);
             sc.Controls.Add(reset); sc.Controls.Add(quit); sc.Controls.Add(folder); y += Theme.D(56);
-            var about = L("Plank 1.0 · MIT License · github.com/Succuby/plank\nBlocklists: HaGeZi DNS Blocklists (github.com/hagezi/dns-blocklists, GPL-3.0), downloaded at runtime.\nOnly DNS names are seen. No page content, no accounts, nothing leaves this PC except the lookups themselves.", 8.5f, Theme.Muted);
+            var about = L("Plank 1.0.1 · MIT License · github.com/Succuby/plank\nBlocklists: HaGeZi DNS Blocklists (github.com/hagezi/dns-blocklists, GPL-3.0), downloaded at runtime.\nOnly DNS names are seen. No page content, no accounts, nothing leaves this PC except the lookups themselves.", 8.5f, Theme.Muted);
             about.Location = new Point(x, y); sc.Controls.Add(about); y += Theme.D(70);
             sc.Controls.Add(new Label { Location = new Point(0, y), Size = new Size(1, Theme.D(10)) });
             p.Controls.Add(sc);
@@ -836,7 +836,7 @@ namespace Plank
             if (pauseLink.Text != pl) { pauseLink.Text = pl; pauseLink.Left = toggle.Left - Theme.D(16) - pauseLink.Width; }
             pauseLink.Visible = serverUp && (applied || pauseUntil > DateTime.Now);
             if (toggle.On != applied) toggle.Set(applied, true);
-            string upd = srv.List.Status + (st.LastUpdate.Length > 0 ? "  ·  updated " + st.LastUpdate : "") + "  ·  " + Lists.Name(st.List) + (st.Threats ? " + threats" : "");
+            string upd = srv.List.Status + (st.LastUpdate.Length > 0 ? "  ·  updated " + st.LastUpdate : "") + "  ·  " + Lists.Name(st.List) + (st.Threats ? " + Scam Guard" : "");
             if (updLbl.Text != upd) updLbl.Text = upd;
             trayToggle.Checked = applied;
             string tip = "Plank - " + s + " · " + Theme.N(srv.Stats.Day(1, 0)) + " ads today";
@@ -959,7 +959,9 @@ namespace Plank
             if (sh >= 0 && sh + 1 < args.Length && SystemDns.Preview) MainForm.ShotDir = args[sh + 1];
             bool created;
             var mutex = new Mutex(true, SystemDns.Preview ? "Local\\PlankPreview" : "Global\\PlankAdBlocker", out created);
-            var showEvt = new EventWaitHandle(false, EventResetMode.AutoReset, "Global\\PlankAdBlockerShow");
+            EventWaitHandle showEvt;
+            try { showEvt = new EventWaitHandle(false, EventResetMode.AutoReset, SystemDns.Preview ? "Local\\PlankPreviewShow" : "Global\\PlankAdBlockerShow"); }
+            catch { showEvt = new EventWaitHandle(false, EventResetMode.AutoReset); }
             if (!created) { showEvt.Set(); return; }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
