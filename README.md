@@ -1,6 +1,6 @@
 # Plank
 
-**Make the ads walk the plank, on your whole Windows PC.**
+**Make the ads walk the plank, on your whole Windows PC or Android phone.**
 
 Plank is a free ad blocker for Windows that works like a Pi-hole, without needing a Raspberry Pi
 or any other box. It blocks ads and trackers for **every browser and every app** on the PC,
@@ -58,6 +58,32 @@ in the background are grouped as *Background apps*. Treat it as a good estimate.
   ("Use current service provider") to get Plank's blocking.
 
 Data (settings, statistics, downloaded lists) lives in `%LOCALAPPDATA%\Plank`.
+
+## Plank for Android
+
+The same blocker for your phone: no root, no Pi, every app and browser covered.
+
+- **Download:** `Plank.apk` from the [Android release](https://github.com/Succuby/plank/releases/tag/android-v1.0.0)
+  (Android 8 or newer). Allow "install unknown apps" for your browser when asked.
+- **Same screen as on Windows:** the big switch, number cards, Dashboard with the history chart,
+  *Apps & sites*, Leaderboard, Live log (tap a row to Allow or Block) and Settings with the five crew levels and Scam Guard.
+- **Per app:** on Android 10+ Plank shows which app asked for each ad server. In a browser it counts ads for the site you had open.
+- **Quick Settings tile** and a notification with *Pause 10 min* and *Turn off*.
+
+How it works: Plank uses Android's VPN switch only for DNS. The "VPN" routes nothing except lookups
+to Plank's own address on the phone (`10.111.222.2` / `fd00:706c:616e:6b00::2`); ads get `0.0.0.0`, the
+rest goes out over DNS-over-HTTPS. All other traffic goes straight to the internet as before, so speed and
+battery stay the same. Nothing is sent anywhere else.
+
+Good to know:
+
+- Android allows one VPN at a time. While another VPN is on, Plank is off (and the other way round).
+- **Private DNS** (Android settings → Network) must be *Automatic* or *Off*. A hostname there bypasses Plank, and Plank warns you at the top.
+- For the strongest guard, turn on **Always-on VPN** for Plank in Android's VPN settings (button in Settings).
+- Some banking apps complain about any VPN. Pause Plank or turn it off while you use them.
+
+Build: `powershell -ExecutionPolicy Bypass -File android\build.ps1` (Android SDK platform 36 + build-tools 36 and
+Android Studio's JDK; no Gradle). Run `android\make-keystore.ps1` once first, or add `-DebugKey`.
 
 ## Build it yourself
 

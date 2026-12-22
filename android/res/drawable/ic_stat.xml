@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plank, a crate tipping off its end, and the sea below -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M1.5,14.2h13.5v2.4H1.5z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M13.2,8.6l4.9,-1.4 1.4,4.9 -4.9,1.4z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M1.5,19.2c1.6,0 1.6,1.2 3.2,1.2s1.6,-1.2 3.2,-1.2 1.6,1.2 3.2,1.2 1.6,-1.2 3.2,-1.2 1.6,1.2 3.2,1.2 1.6,-1.2 3.2,-1.2v1.8c-1.6,0 -1.6,1.2 -3.2,1.2s-1.6,-1.2 -3.2,-1.2 -1.6,1.2 -3.2,1.2 -1.6,-1.2 -3.2,-1.2 -1.6,1.2 -3.2,1.2 -1.6,-1.2 -3.2,-1.2z" />
+</vector>

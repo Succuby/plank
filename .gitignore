@@ -1,3 +1,5 @@
 dist/
 /Plank.exe
 *.tmp
+android/build/
+*.idsig
